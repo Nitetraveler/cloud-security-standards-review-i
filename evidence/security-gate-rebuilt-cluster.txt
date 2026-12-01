@@ -1,0 +1,50 @@
+
+========== GATE 1: Hardened Dockerfile ==========
+
+Report Summary
+
+┌────────────┬────────────┬───────────────────┐
+│   Target   │    Type    │ Misconfigurations │
+├────────────┼────────────┼───────────────────┤
+│ Dockerfile │ dockerfile │         0         │
+└────────────┴────────────┴───────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+[PASS] GATE 1: Hardened Dockerfile
+
+========== GATE 2: Fixable CRITICAL image vulnerabilities ==========
+
+Report Summary
+
+┌──────────────────────────────────────────────────────────────────────┬────────────┬─────────────────┐
+│                                Target                                │    Type    │ Vulnerabilities │
+├──────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ nimbus/payments-web:1.0 (debian 13.8)                                │   debian   │        0        │
+├──────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ usr/local/lib/python3.12/site-packages/pip-25.0.1.dist-info/METADATA │ python-pkg │        0        │
+└──────────────────────────────────────────────────────────────────────┴────────────┴─────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+[PASS] GATE 2: Fixable CRITICAL image vulnerabilities
+
+========== GATE 3: CIS AWS and custom classification policy ==========
+terraform scan results:
+
+Passed checks: 16, Failed checks: 0, Skipped checks: 0
+
+
+[PASS] GATE 3: CIS AWS and custom classification policy
+
+========== GATE 4: Kubernetes restricted admission ==========
+pod/payments-api unchanged (server dry run)
+[PASS] GATE 4: Kubernetes restricted admission
+
+==============================================
+ SECURITY GATE RESULTS
+ PASSED: 4
+ FAILED: 0
+==============================================

@@ -1,0 +1,15 @@
+metadata:
+  id: CKV2_NIMBUS_1
+  name: Ensure data storage resources have approved DataClassification tags
+  category: GENERAL_SECURITY
+definition:
+  cond_type: attribute
+  resource_types:
+    - aws_s3_bucket
+    - aws_ebs_volume
+  attribute: tags.DataClassification
+  operator: within
+  value:
+    - public
+    - internal
+    - confidential

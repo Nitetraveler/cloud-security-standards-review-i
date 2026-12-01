@@ -1,0 +1,5 @@
+The check-lab.sh file was missing from the workspace.
+The validator was reconstructed from the lab instructions.
+All 18 original validation criteria were retained.
+Byte-for-byte identity with an original file was not independently verified.
+No validation criteria were bypassed or weakened.

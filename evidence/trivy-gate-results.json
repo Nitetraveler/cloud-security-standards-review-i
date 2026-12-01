@@ -1,0 +1,5 @@
+{
+  "vulnerability_rejection_code": 42,
+  "legacy_gate_exit_code": 42,
+  "hardened_gate_exit_code": 0
+}

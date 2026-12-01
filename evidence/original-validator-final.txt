@@ -1,0 +1,20 @@
+[PASS] Setup: all tools installed
+[PASS] Task 1: register valid and all evidence present
+[PASS] Task 2: sshd hardening effective
+[PASS] Task 2: kernel sysctl hardening applied
+[PASS] Task 2: Lynis hardening index improved
+[PASS] Task 3: Docker daemon live-restore and icc=false
+[PASS] Task 3: legacy removed, payments-api hardened
+[PASS] Task 3: docker-bench score improved
+[PASS] Task 4: hardened Dockerfile has no misconfig
+[PASS] Task 4: image runs as uid 10001
+[PASS] Task 4: SBOM generated
+[PASS] Task 4: no secrets in hardened context
+[PASS] Task 5: Checkov before>0 and after=0 failures
+[PASS] Task 5: remediated IaC passes live re-scan
+[PASS] Task 6: kube-bench profiling checks PASS
+[PASS] Task 6: namespace enforces restricted PSS
+[PASS] Task 6: compliant payments-api pod Running
+[PASS] Task 7: report builds with no gaps
+----
+PASSED: 18  FAILED: 0

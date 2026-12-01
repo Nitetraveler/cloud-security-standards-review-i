@@ -1,0 +1,20 @@
+{
+  "original_baseline": {
+    "total_pass": 60,
+    "total_fail": 11,
+    "total_warn": 59,
+    "total_info": 0
+  },
+  "manually_hardened": {
+    "total_pass": 63,
+    "total_fail": 8,
+    "total_warn": 59,
+    "total_info": 0
+  },
+  "declaratively_hardened": {
+    "total_pass": 63,
+    "total_fail": 8,
+    "total_warn": 59,
+    "total_info": 0
+  }
+}

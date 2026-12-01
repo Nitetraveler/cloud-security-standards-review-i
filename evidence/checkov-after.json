@@ -1,0 +1,1098 @@
+{
+    "check_type": "terraform",
+    "results": {
+        "passed_checks": [
+            {
+                "check_id": "CKV_AWS_13",
+                "bc_check_id": null,
+                "check_name": "Ensure IAM password policy prevents password reuse",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "password_reuse_prevention"
+                    ]
+                },
+                "code_block": [
+                    [
+                        14,
+                        "resource \"aws_iam_account_password_policy\" \"org\" {\n"
+                    ],
+                    [
+                        15,
+                        "  minimum_password_length        = 14\n"
+                    ],
+                    [
+                        16,
+                        "  password_reuse_prevention      = 24\n"
+                    ],
+                    [
+                        17,
+                        "  require_lowercase_characters   = true\n"
+                    ],
+                    [
+                        18,
+                        "  require_uppercase_characters   = true\n"
+                    ],
+                    [
+                        19,
+                        "  require_numbers                = true\n"
+                    ],
+                    [
+                        20,
+                        "  require_symbols                = true\n"
+                    ],
+                    [
+                        21,
+                        "  allow_users_to_change_password = true\n"
+                    ],
+                    [
+                        22,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/cssr/iac/remediated/main.tf",
+                "repo_file_path": "/iac/remediated/main.tf",
+                "file_line_range": [
+                    14,
+                    22
+                ],
+                "resource": "aws_iam_account_password_policy.org",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.PasswordPolicyReuse",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/cssr/iac/remediated/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_10",
+                "bc_check_id": null,
+                "check_name": "Ensure IAM password policy requires minimum length of 14 or greater",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "minimum_password_length"
+                    ]
+                },
+                "code_block": [
+                    [
+                        14,
+                        "resource \"aws_iam_account_password_policy\" \"org\" {\n"
+                    ],
+                    [
+                        15,
+                        "  minimum_password_length        = 14\n"
+                    ],
+                    [
+                        16,
+                        "  password_reuse_prevention      = 24\n"
+                    ],
+                    [
+                        17,
+                        "  require_lowercase_characters   = true\n"
+                    ],
+                    [
+                        18,
+                        "  require_uppercase_characters   = true\n"
+                    ],
+                    [
+                        19,
+                        "  require_numbers                = true\n"
+                    ],
+                    [
+                        20,
+                        "  require_symbols                = true\n"
+                    ],
+                    [
+                        21,
+                        "  allow_users_to_change_password = true\n"
+                    ],
+                    [
+                        22,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/cssr/iac/remediated/main.tf",
+                "repo_file_path": "/iac/remediated/main.tf",
+                "file_line_range": [
+                    14,
+                    22
+                ],
+                "resource": "aws_iam_account_password_policy.org",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.PasswordPolicyLength",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/cssr/iac/remediated/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_62",
+                "bc_check_id": null,
+                "check_name": "Ensure IAM policies that allow full \"*-*\" administrative privileges are not created",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "policy",
+                        "inline_policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        24,
+                        "resource \"aws_iam_policy\" \"ops_admin\" {\n"
+                    ],
+                    [
+                        25,
+                        "  name        = \"ops-admin\"\n"
+                    ],
+                    [
+                        26,
+                        "  description = \"Operations team policy\"\n"
+                    ],
+                    [
+                        27,
+                        "\n"
+                    ],
+                    [
+                        28,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        29,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        30,
+                        "    Statement = [{\n"
+                    ],
+                    [
+                        31,
+                        "      Effect   = \"Allow\"\n"
+                    ],
+                    [
+                        32,
+                        "      Action   = [\"s3:GetObject\", \"s3:ListBucket\"]\n"
+                    ],
+                    [
+                        33,
+                        "      Resource = [\n"
+                    ],
+                    [
+                        34,
+                        "        \"arn:aws:s3:::nimbuspay-cloudtrail-logs\",\n"
+                    ],
+                    [
+                        35,
+                        "        \"arn:aws:s3:::nimbuspay-cloudtrail-logs/*\"\n"
+                    ],
+                    [
+                        36,
+                        "      ]\n"
+                    ],
+                    [
+                        37,
+                        "    }]\n"
+                    ],
+                    [
+                        38,
+                        "  })\n"
+                    ],
+                    [
+                        39,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/cssr/iac/remediated/main.tf",
+                "repo_file_path": "/iac/remediated/main.tf",
+                "file_line_range": [
+                    24,
+                    39
+                ],
+                "resource": "aws_iam_policy.ops_admin",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMAdminPolicyDocument",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/cssr/iac/remediated/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_24",
+                "bc_check_id": null,
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        41,
+                        "resource \"aws_security_group\" \"bastion\" {\n"
+                    ],
+                    [
+                        42,
+                        "  name        = \"bastion-sg\"\n"
+                    ],
+                    [
+                        43,
+                        "  description = \"Bastion access\"\n"
+                    ],
+                    [
+                        44,
+                        "  vpc_id      = \"vpc-0123456789abcdef0\"\n"
+                    ],
+                    [
+                        45,
+                        "\n"
+                    ],
+                    [
+                        46,
+                        "  ingress {\n"
+                    ],
+                    [
+                        47,
+                        "    description = \"SSH\"\n"
+                    ],
+                    [
+                        48,
+                        "    from_port   = 22\n"
+                    ],
+                    [
+                        49,
+                        "    to_port     = 22\n"
+                    ],
+                    [
+                        50,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        51,
+                        "    cidr_blocks = [\"10.20.0.0/16\"]\n"
+                    ],
+                    [
+                        52,
+                        "  }\n"
+                    ],
+                    [
+                        53,
+                        "\n"
+                    ],
+                    [
+                        54,
+                        "  egress {\n"
+                    ],
+                    [
+                        55,
+                        "    description = \"All outbound\"\n"
+                    ],
+                    [
+                        56,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        57,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        58,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        59,
+                        "    cidr_blocks = [\"0.0.0.0/0\"]\n"
+                    ],
+                    [
+                        60,
+                        "  }\n"
+                    ],
+                    [
+                        61,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/cssr/iac/remediated/main.tf",
+                "repo_file_path": "/iac/remediated/main.tf",
+                "file_line_range": [
+                    41,
+                    61
+                ],
+                "resource": "aws_security_group.bastion",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngress22",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/cssr/iac/remediated/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_25",
+                "bc_check_id": null,
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 3389",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        41,
+                        "resource \"aws_security_group\" \"bastion\" {\n"
+                    ],
+                    [
+                        42,
+                        "  name        = \"bastion-sg\"\n"
+                    ],
+                    [
+                        43,
+                        "  description = \"Bastion access\"\n"
+                    ],
+                    [
+                        44,
+                        "  vpc_id      = \"vpc-0123456789abcdef0\"\n"
+                    ],
+                    [
+                        45,
+                        "\n"
+                    ],
+                    [
+                        46,
+                        "  ingress {\n"
+                    ],
+                    [
+                        47,
+                        "    description = \"SSH\"\n"
+                    ],
+                    [
+                        48,
+                        "    from_port   = 22\n"
+                    ],
+                    [
+                        49,
+                        "    to_port     = 22\n"
+                    ],
+                    [
+                        50,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        51,
+                        "    cidr_blocks = [\"10.20.0.0/16\"]\n"
+                    ],
+                    [
+                        52,
+                        "  }\n"
+                    ],
+                    [
+                        53,
+                        "\n"
+                    ],
+                    [
+                        54,
+                        "  egress {\n"
+                    ],
+                    [
+                        55,
+                        "    description = \"All outbound\"\n"
+                    ],
+                    [
+                        56,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        57,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        58,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        59,
+                        "    cidr_blocks = [\"0.0.0.0/0\"]\n"
+                    ],
+                    [
+                        60,
+                        "  }\n"
+                    ],
+                    [
+                        61,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/cssr/iac/remediated/main.tf",
+                "repo_file_path": "/iac/remediated/main.tf",
+                "file_line_range": [
+                    41,
+                    61
+                ],
+                "resource": "aws_security_group.bastion",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngress3389",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/cssr/iac/remediated/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_7",
+                "bc_check_id": null,
+                "check_name": "Ensure rotation for customer created CMKs is enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "enable_key_rotation"
+                    ]
+                },
+                "code_block": [
+                    [
+                        63,
+                        "resource \"aws_kms_key\" \"logs\" {\n"
+                    ],
+                    [
+                        64,
+                        "  description         = \"CloudTrail log encryption\"\n"
+                    ],
+                    [
+                        65,
+                        "  enable_key_rotation = true\n"
+                    ],
+                    [
+                        66,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/cssr/iac/remediated/main.tf",
+                "repo_file_path": "/iac/remediated/main.tf",
+                "file_line_range": [
+                    63,
+                    66
+                ],
+                "resource": "aws_kms_key.logs",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.KMSRotation",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/cssr/iac/remediated/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_56",
+                "bc_check_id": null,
+                "check_name": "Ensure S3 bucket has 'restrict_public_buckets' enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "restrict_public_buckets"
+                    ]
+                },
+                "code_block": [
+                    [
+                        72,
+                        "resource \"aws_s3_bucket_public_access_block\" \"trail\" {\n"
+                    ],
+                    [
+                        73,
+                        "  bucket                  = aws_s3_bucket.trail.id\n"
+                    ],
+                    [
+                        74,
+                        "  block_public_acls       = true\n"
+                    ],
+                    [
+                        75,
+                        "  block_public_policy     = true\n"
+                    ],
+                    [
+                        76,
+                        "  ignore_public_acls      = true\n"
+                    ],
+                    [
+                        77,
+                        "  restrict_public_buckets = true\n"
+                    ],
+                    [
+                        78,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/cssr/iac/remediated/main.tf",
+                "repo_file_path": "/iac/remediated/main.tf",
+                "file_line_range": [
+                    72,
+                    78
+                ],
+                "resource": "aws_s3_bucket_public_access_block.trail",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.S3RestrictPublicBuckets",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/cssr/iac/remediated/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_55",
+                "bc_check_id": null,
+                "check_name": "Ensure S3 bucket has ignore public ACLs enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "ignore_public_acls"
+                    ]
+                },
+                "code_block": [
+                    [
+                        72,
+                        "resource \"aws_s3_bucket_public_access_block\" \"trail\" {\n"
+                    ],
+                    [
+                        73,
+                        "  bucket                  = aws_s3_bucket.trail.id\n"
+                    ],
+                    [
+                        74,
+                        "  block_public_acls       = true\n"
+                    ],
+                    [
+                        75,
+                        "  block_public_policy     = true\n"
+                    ],
+                    [
+                        76,
+                        "  ignore_public_acls      = true\n"
+                    ],
+                    [
+                        77,
+                        "  restrict_public_buckets = true\n"
+                    ],
+                    [
+                        78,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/cssr/iac/remediated/main.tf",
+                "repo_file_path": "/iac/remediated/main.tf",
+                "file_line_range": [
+                    72,
+                    78
+                ],
+                "resource": "aws_s3_bucket_public_access_block.trail",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.S3IgnorePublicACLs",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/cssr/iac/remediated/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_54",
+                "bc_check_id": null,
+                "check_name": "Ensure S3 bucket has block public policy enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "block_public_policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        72,
+                        "resource \"aws_s3_bucket_public_access_block\" \"trail\" {\n"
+                    ],
+                    [
+                        73,
+                        "  bucket                  = aws_s3_bucket.trail.id\n"
+                    ],
+                    [
+                        74,
+                        "  block_public_acls       = true\n"
+                    ],
+                    [
+                        75,
+                        "  block_public_policy     = true\n"
+                    ],
+                    [
+                        76,
+                        "  ignore_public_acls      = true\n"
+                    ],
+                    [
+                        77,
+                        "  restrict_public_buckets = true\n"
+                    ],
+                    [
+                        78,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/cssr/iac/remediated/main.tf",
+                "repo_file_path": "/iac/remediated/main.tf",
+                "file_line_range": [
+                    72,
+                    78
+                ],
+                "resource": "aws_s3_bucket_public_access_block.trail",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.S3BlockPublicPolicy",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/cssr/iac/remediated/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_53",
+                "bc_check_id": null,
+                "check_name": "Ensure S3 bucket has block public ACLS enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "block_public_acls"
+                    ]
+                },
+                "code_block": [
+                    [
+                        72,
+                        "resource \"aws_s3_bucket_public_access_block\" \"trail\" {\n"
+                    ],
+                    [
+                        73,
+                        "  bucket                  = aws_s3_bucket.trail.id\n"
+                    ],
+                    [
+                        74,
+                        "  block_public_acls       = true\n"
+                    ],
+                    [
+                        75,
+                        "  block_public_policy     = true\n"
+                    ],
+                    [
+                        76,
+                        "  ignore_public_acls      = true\n"
+                    ],
+                    [
+                        77,
+                        "  restrict_public_buckets = true\n"
+                    ],
+                    [
+                        78,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/cssr/iac/remediated/main.tf",
+                "repo_file_path": "/iac/remediated/main.tf",
+                "file_line_range": [
+                    72,
+                    78
+                ],
+                "resource": "aws_s3_bucket_public_access_block.trail",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.S3BlockPublicACLs",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/cssr/iac/remediated/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_67",
+                "bc_check_id": null,
+                "check_name": "Ensure CloudTrail is enabled in all Regions",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "is_multi_region_trail"
+                    ]
+                },
+                "code_block": [
+                    [
+                        80,
+                        "resource \"aws_cloudtrail\" \"main\" {\n"
+                    ],
+                    [
+                        81,
+                        "  name                       = \"nimbuspay-trail\"\n"
+                    ],
+                    [
+                        82,
+                        "  s3_bucket_name             = aws_s3_bucket.trail.id\n"
+                    ],
+                    [
+                        83,
+                        "  is_multi_region_trail      = true\n"
+                    ],
+                    [
+                        84,
+                        "  enable_log_file_validation = true\n"
+                    ],
+                    [
+                        85,
+                        "  kms_key_id                 = aws_kms_key.logs.arn\n"
+                    ],
+                    [
+                        86,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/cssr/iac/remediated/main.tf",
+                "repo_file_path": "/iac/remediated/main.tf",
+                "file_line_range": [
+                    80,
+                    86
+                ],
+                "resource": "aws_cloudtrail.main",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.CloudtrailMultiRegion",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/cssr/iac/remediated/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_35",
+                "bc_check_id": null,
+                "check_name": "Ensure CloudTrail logs are encrypted at rest using KMS CMKs",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "kms_key_id"
+                    ]
+                },
+                "code_block": [
+                    [
+                        80,
+                        "resource \"aws_cloudtrail\" \"main\" {\n"
+                    ],
+                    [
+                        81,
+                        "  name                       = \"nimbuspay-trail\"\n"
+                    ],
+                    [
+                        82,
+                        "  s3_bucket_name             = aws_s3_bucket.trail.id\n"
+                    ],
+                    [
+                        83,
+                        "  is_multi_region_trail      = true\n"
+                    ],
+                    [
+                        84,
+                        "  enable_log_file_validation = true\n"
+                    ],
+                    [
+                        85,
+                        "  kms_key_id                 = aws_kms_key.logs.arn\n"
+                    ],
+                    [
+                        86,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/cssr/iac/remediated/main.tf",
+                "repo_file_path": "/iac/remediated/main.tf",
+                "file_line_range": [
+                    80,
+                    86
+                ],
+                "resource": "aws_cloudtrail.main",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.CloudtrailEncryptionWithCMK",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/cssr/iac/remediated/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_36",
+                "bc_check_id": null,
+                "check_name": "Ensure CloudTrail log file validation is enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "enable_log_file_validation"
+                    ]
+                },
+                "code_block": [
+                    [
+                        80,
+                        "resource \"aws_cloudtrail\" \"main\" {\n"
+                    ],
+                    [
+                        81,
+                        "  name                       = \"nimbuspay-trail\"\n"
+                    ],
+                    [
+                        82,
+                        "  s3_bucket_name             = aws_s3_bucket.trail.id\n"
+                    ],
+                    [
+                        83,
+                        "  is_multi_region_trail      = true\n"
+                    ],
+                    [
+                        84,
+                        "  enable_log_file_validation = true\n"
+                    ],
+                    [
+                        85,
+                        "  kms_key_id                 = aws_kms_key.logs.arn\n"
+                    ],
+                    [
+                        86,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/cssr/iac/remediated/main.tf",
+                "repo_file_path": "/iac/remediated/main.tf",
+                "file_line_range": [
+                    80,
+                    86
+                ],
+                "resource": "aws_cloudtrail.main",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.CloudtrailLogValidation",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/cssr/iac/remediated/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_3",
+                "bc_check_id": null,
+                "check_name": "Ensure all data stored in the EBS is securely encrypted",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "encrypted"
+                    ]
+                },
+                "code_block": [
+                    [
+                        88,
+                        "resource \"aws_ebs_volume\" \"data\" {\n"
+                    ],
+                    [
+                        89,
+                        "  availability_zone = \"eu-west-1a\"\n"
+                    ],
+                    [
+                        90,
+                        "  size              = 50\n"
+                    ],
+                    [
+                        91,
+                        "  encrypted         = true\n"
+                    ],
+                    [
+                        92,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/cssr/iac/remediated/main.tf",
+                "repo_file_path": "/iac/remediated/main.tf",
+                "file_line_range": [
+                    88,
+                    92
+                ],
+                "resource": "aws_ebs_volume.data",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.EBSEncryption",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/cssr/iac/remediated/main.tf"
+            }
+        ],
+        "failed_checks": [],
+        "skipped_checks": [],
+        "parsing_errors": []
+    },
+    "summary": {
+        "passed": 14,
+        "failed": 0,
+        "skipped": 0,
+        "parsing_errors": 0,
+        "resource_count": 8,
+        "checkov_version": "3.2.533"
+    },
+    "url": "Add an api key '--bc-api-key <api-key>' to see more detailed insights via https://bridgecrew.cloud"
+}

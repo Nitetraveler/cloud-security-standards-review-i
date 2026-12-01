@@ -1,0 +1,6 @@
+    - --profiling=false
+PASS: kube-apiserver automatically hardened
+    - --profiling=false
+PASS: kube-controller-manager automatically hardened
+    - --profiling=false
+PASS: kube-scheduler automatically hardened

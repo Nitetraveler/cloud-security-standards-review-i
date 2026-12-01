@@ -1,0 +1,16 @@
+PASS: 01-final-validation.png
+PASS: 02-host-hardening.png
+PASS: 03-docker-benchmark.png
+PASS: 04-vulnerability-severity.png
+PASS: 05-total-vulnerabilities.png
+PASS: 06-checkov-cis.png
+PASS: 07-kubernetes-cis.png
+PASS: 08-reproducible-hardening.png
+PASS: 09-custom-policy.png
+PASS: 10-security-gate-matrix.png
+PASS: 11-shared-responsibility.png
+PASS: 12-evidence-coverage.png
+PASS: 13-sbom-inventory.png
+PASS: 14-residual-vulnerabilities.png
+PASS: 15-executive-dashboard.png
+Graphics generated: 15

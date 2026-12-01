@@ -1,0 +1,1 @@
+Register OK: 15 controls (Customer=13, Shared=1, Provider=1)

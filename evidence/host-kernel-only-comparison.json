@@ -1,0 +1,9 @@
+{
+  "hardening_index_before": 59,
+  "hardening_index_after": 61,
+  "improvement": 2,
+  "suggestions_before": 48,
+  "suggestions_after": 48,
+  "ssh_findings_before": 9,
+  "ssh_findings_after": 9
+}

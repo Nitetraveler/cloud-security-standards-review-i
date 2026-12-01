@@ -1,0 +1,70 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: kube-bench
+  namespace: default
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      hostPID: true
+      restartPolicy: Never
+      containers:
+        - name: kube-bench
+          image: docker.io/aquasec/kube-bench:v0.8.0
+          command:
+            - kube-bench
+            - run
+            - --benchmark
+            - cis-1.8
+            - --json
+          volumeMounts:
+            - name: etcd
+              mountPath: /var/lib/etcd
+              readOnly: true
+            - name: kubelet
+              mountPath: /var/lib/kubelet
+              readOnly: true
+            - name: systemd
+              mountPath: /etc/systemd
+              readOnly: true
+            - name: lib-systemd
+              mountPath: /lib/systemd
+              readOnly: true
+            - name: kubernetes
+              mountPath: /etc/kubernetes
+              readOnly: true
+            - name: bin
+              mountPath: /usr/local/mount-from-host/bin
+              readOnly: true
+            - name: cni
+              mountPath: /etc/cni/net.d
+              readOnly: true
+            - name: cni-bin
+              mountPath: /opt/cni/bin
+              readOnly: true
+      volumes:
+        - name: etcd
+          hostPath:
+            path: /var/lib/etcd
+        - name: kubelet
+          hostPath:
+            path: /var/lib/kubelet
+        - name: systemd
+          hostPath:
+            path: /etc/systemd
+        - name: lib-systemd
+          hostPath:
+            path: /lib/systemd
+        - name: kubernetes
+          hostPath:
+            path: /etc/kubernetes
+        - name: bin
+          hostPath:
+            path: /usr/bin
+        - name: cni
+          hostPath:
+            path: /etc/cni/net.d
+        - name: cni-bin
+          hostPath:
+            path: /opt/cni/bin

@@ -1,0 +1,9 @@
+maxauthtries 6
+clientalivecountmax 3
+permitrootlogin without-password
+pubkeyauthentication yes
+passwordauthentication no
+x11forwarding yes
+allowtcpforwarding yes
+allowagentforwarding yes
+loglevel INFO

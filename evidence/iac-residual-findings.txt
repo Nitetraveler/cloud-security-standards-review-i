@@ -1,0 +1,2 @@
+AWS-0104	CRITICAL	A security group rule should not allow unrestricted egress to any IP address.
+AWS-0132	HIGH	S3 encryption should use Customer Managed Keys

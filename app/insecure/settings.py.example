@@ -1,0 +1,5 @@
+# Deliberately insecure lab example.
+# Never insert real credentials into source code.
+AWS_ACCESS_KEY_ID = "REPLACE_WITH_SYNTHETIC_TEST_VALUE"
+AWS_REGION = "eu-west-1"
+PAYMENT_GATEWAY = "https://gateway.example.internal"

@@ -1,0 +1,14 @@
+Recorded: Tue Dec  1 18:28:57 UTC 2026
+
+Docker version 29.9.0, build f415da8
+Version: 0.69.3
+kind v0.23.0 go1.21.10 linux/amd64
+Client Version: v1.30.2
+Kustomize Version: v5.0.4-0.20230601165947-6ce0bf390ce3
+Lynis: 3.0.9
+jq-1.7
+Checkov: 3.2.533
+Python 3.12.3
+git version 2.43.0
+Docker Bench Security:
+154869da6418089decf7e1ab0cfca0e1cdfc5c49 2026-06-04

@@ -1,0 +1,163 @@
+{
+  "status": {
+    "id": "sha256:07fb05cfeb13c9caf1f66e593d506f43d2419f7768ef0c8721412b8c36d215b2",
+    "repoTags": [
+      "docker.io/aquasec/kube-bench:v0.8.0"
+    ],
+    "repoDigests": [],
+    "size": "54526619",
+    "uid": null,
+    "username": "",
+    "spec": null,
+    "pinned": false
+  },
+  "info": {
+    "chainID": "sha256:55ef8d4e6dc9c18d0d5929670f530bd2e5e7dfba7f6827c1089345b0ee966716",
+    "imageSpec": {
+      "created": "2024-07-02T07:40:03.218471687Z",
+      "architecture": "amd64",
+      "os": "linux",
+      "config": {
+        "Env": [
+          "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/local/mount-from-host/bin"
+        ],
+        "Entrypoint": [
+          "./entrypoint.sh"
+        ],
+        "Cmd": [
+          "install"
+        ],
+        "WorkingDir": "/opt/kube-bench/",
+        "Labels": {
+          "org.label-schema.build-date": "",
+          "org.label-schema.description": "Run the CIS Kubernetes Benchmark tests",
+          "org.label-schema.name": "kube-bench",
+          "org.label-schema.schema-version": "1.0",
+          "org.label-schema.url": "https://github.com/aquasecurity/kube-bench",
+          "org.label-schema.vcs-ref": "",
+          "org.label-schema.vcs-url": "https://github.com/aquasecurity/kube-bench"
+        },
+        "ArgsEscaped": true
+      },
+      "rootfs": {
+        "type": "layers",
+        "diff_ids": [
+          "sha256:02f2bcb26af5ea6d185dcf509dc795746d907ae10c53918b6944ac85447a0c72",
+          "sha256:b0319e9aacc46f6d019c2e5badac3895300af9a58ade59eb80b4166786e16a7d",
+          "sha256:49db65522d15ce06bb11d28620bcc94bf8d84a230c803c2721e48eca2e135fec",
+          "sha256:5939cf815f2955feee9b361a38e23657ed2420ddef1c6d2a64c9e82a82f37d6c",
+          "sha256:ddbb013d406fe28ed448cc317882a6742b15c199a9896dffa0d90a9bcc16a274",
+          "sha256:97adf1f3c19bf5c85b2b3f919e34dabfde19612f5da0517c38cc525b071ade83",
+          "sha256:04471f1e0a5337936cfe5f613ed15154e86d27fae25dae183f848ae7a40e69e7",
+          "sha256:314dc6a57d40950b9870b0450a9c3140961710bace88b5ef2d1c59255403d0e7",
+          "sha256:c8794512d681325679a3ec116f8c3800099dbdb5b0a8fbbe79130985c1528274",
+          "sha256:7b3482cbeecdda850cce3878eebf8935d8b8b59edddd50efbaeadc27c67fe996",
+          "sha256:70a7142c23cdd81f4866a9d9d341f6c451b278270f64d642a7721836f051bb09",
+          "sha256:9a790a0f1e01b5233338413ed83a0108c9eea4a38fa47294ce92b0ef7a743b69"
+        ]
+      },
+      "history": [
+        {
+          "created": "2024-05-22T18:18:11.872913732Z",
+          "created_by": "/bin/sh -c #(nop) ADD file:e3abcdba177145039cfef1ad882f9f81a612a24c9f044b19f713b95454d2e3f6 in / "
+        },
+        {
+          "created": "2024-05-22T18:18:12.052034407Z",
+          "created_by": "/bin/sh -c #(nop)  CMD [\"/bin/sh\"]",
+          "empty_layer": true
+        },
+        {
+          "created": "2024-07-02T07:36:30.550644509Z",
+          "created_by": "WORKDIR /opt/kube-bench/",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2024-07-02T07:36:32.029514726Z",
+          "created_by": "RUN /bin/sh -c apk --no-cache add procps # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2024-07-02T07:36:33.331397726Z",
+          "created_by": "RUN /bin/sh -c apk --no-cache upgrade apk-tools # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2024-07-02T07:36:36.89127932Z",
+          "created_by": "RUN /bin/sh -c apk update \u0026\u0026 apk upgrade \u0026\u0026 apk --no-cache add openssl # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2024-07-02T07:36:37.459711343Z",
+          "created_by": "RUN /bin/sh -c wget -q -O /etc/apk/keys/sgerrand.rsa.pub https://alpine-pkgs.sgerrand.com/sgerrand.rsa.pub # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2024-07-02T07:36:38.618551651Z",
+          "created_by": "RUN /bin/sh -c apk add gcompat # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2024-07-02T07:36:39.870410522Z",
+          "created_by": "RUN /bin/sh -c apk add jq # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2024-07-02T07:40:02.995041632Z",
+          "created_by": "ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/local/mount-from-host/bin",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2024-07-02T07:40:02.995041632Z",
+          "created_by": "COPY /go/bin/kube-bench /usr/local/bin/kube-bench # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2024-07-02T07:40:03.141718501Z",
+          "created_by": "COPY /usr/local/bin/kubectl /usr/local/bin/kubectl # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2024-07-02T07:40:03.156174291Z",
+          "created_by": "COPY entrypoint.sh . # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2024-07-02T07:40:03.218471687Z",
+          "created_by": "COPY cfg/ cfg/ # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2024-07-02T07:40:03.218471687Z",
+          "created_by": "ENTRYPOINT [\"./entrypoint.sh\"]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2024-07-02T07:40:03.218471687Z",
+          "created_by": "CMD [\"install\"]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2024-07-02T07:40:03.218471687Z",
+          "created_by": "ARG BUILD_DATE",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2024-07-02T07:40:03.218471687Z",
+          "created_by": "ARG VCS_REF",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2024-07-02T07:40:03.218471687Z",
+          "created_by": "LABEL org.label-schema.build-date= org.label-schema.name=kube-bench org.label-schema.description=Run the CIS Kubernetes Benchmark tests org.label-schema.url=https://github.com/aquasecurity/kube-bench org.label-schema.vcs-ref= org.label-schema.vcs-url=https://github.com/aquasecurity/kube-bench org.label-schema.schema-version=1.0",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        }
+      ]
+    }
+  }
+}

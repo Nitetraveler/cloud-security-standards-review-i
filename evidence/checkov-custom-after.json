@@ -1,0 +1,207 @@
+{
+    "check_type": "terraform",
+    "results": {
+        "passed_checks": [
+            {
+                "check_id": "CKV2_NIMBUS_1",
+                "bc_check_id": null,
+                "check_name": "Ensure data storage resources have approved DataClassification tags",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "trail": {
+                                "__end_line__": 74,
+                                "__start_line__": 68,
+                                "bucket": [
+                                    "nimbuspay-cloudtrail-logs"
+                                ],
+                                "tags": [
+                                    {
+                                        "DataClassification": "confidential"
+                                    }
+                                ],
+                                "__address__": "aws_s3_bucket.trail",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "tags/DataClassification"
+                    ]
+                },
+                "code_block": [
+                    [
+                        68,
+                        "resource \"aws_s3_bucket\" \"trail\" {\n"
+                    ],
+                    [
+                        69,
+                        "  tags = {\n"
+                    ],
+                    [
+                        70,
+                        "    DataClassification = \"confidential\"\n"
+                    ],
+                    [
+                        71,
+                        "  }\n"
+                    ],
+                    [
+                        72,
+                        "\n"
+                    ],
+                    [
+                        73,
+                        "  bucket = \"nimbuspay-cloudtrail-logs\"\n"
+                    ],
+                    [
+                        74,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/cssr/iac/remediated/main.tf",
+                "repo_file_path": "/iac/remediated/main.tf",
+                "file_line_range": [
+                    68,
+                    74
+                ],
+                "resource": "aws_s3_bucket.trail",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "DataClassification": "confidential"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/cssr/iac/remediated/main.tf"
+            },
+            {
+                "check_id": "CKV2_NIMBUS_1",
+                "bc_check_id": null,
+                "check_name": "Ensure data storage resources have approved DataClassification tags",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_ebs_volume": {
+                            "data": {
+                                "__end_line__": 100,
+                                "__start_line__": 92,
+                                "availability_zone": [
+                                    "eu-west-1a"
+                                ],
+                                "encrypted": [
+                                    true
+                                ],
+                                "size": [
+                                    50
+                                ],
+                                "tags": [
+                                    {
+                                        "DataClassification": "confidential"
+                                    }
+                                ],
+                                "__address__": "aws_ebs_volume.data",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "tags/DataClassification"
+                    ]
+                },
+                "code_block": [
+                    [
+                        92,
+                        "resource \"aws_ebs_volume\" \"data\" {\n"
+                    ],
+                    [
+                        93,
+                        "  tags = {\n"
+                    ],
+                    [
+                        94,
+                        "    DataClassification = \"confidential\"\n"
+                    ],
+                    [
+                        95,
+                        "  }\n"
+                    ],
+                    [
+                        96,
+                        "\n"
+                    ],
+                    [
+                        97,
+                        "  availability_zone = \"eu-west-1a\"\n"
+                    ],
+                    [
+                        98,
+                        "  size              = 50\n"
+                    ],
+                    [
+                        99,
+                        "  encrypted         = true\n"
+                    ],
+                    [
+                        100,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/cssr/iac/remediated/main.tf",
+                "repo_file_path": "/iac/remediated/main.tf",
+                "file_line_range": [
+                    92,
+                    100
+                ],
+                "resource": "aws_ebs_volume.data",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "DataClassification": "confidential"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/cssr/iac/remediated/main.tf"
+            }
+        ],
+        "failed_checks": [],
+        "skipped_checks": [],
+        "parsing_errors": []
+    },
+    "summary": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0,
+        "parsing_errors": 0,
+        "resource_count": 8,
+        "checkov_version": "3.2.533"
+    },
+    "url": "Add an api key '--bc-api-key <api-key>' to see more detailed insights via https://bridgecrew.cloud"
+}

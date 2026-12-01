@@ -1,0 +1,10 @@
+NAMESPACE            NAME                                           READY   STATUS              RESTARTS   AGE   IP           NODE                   NOMINATED NODE   READINESS GATES
+kube-system          coredns-7db6d8ff4d-gbhkg                       0/1     ContainerCreating   0          8s    <none>       review-control-plane   <none>           <none>
+kube-system          coredns-7db6d8ff4d-jfg4b                       0/1     ContainerCreating   0          8s    <none>       review-control-plane   <none>           <none>
+kube-system          etcd-review-control-plane                      1/1     Running             0          21s   172.18.0.2   review-control-plane   <none>           <none>
+kube-system          kindnet-rl9c4                                  1/1     Running             0          8s    172.18.0.2   review-control-plane   <none>           <none>
+kube-system          kube-apiserver-review-control-plane            1/1     Running             0          21s   172.18.0.2   review-control-plane   <none>           <none>
+kube-system          kube-controller-manager-review-control-plane   1/1     Running             0          21s   172.18.0.2   review-control-plane   <none>           <none>
+kube-system          kube-proxy-4hx7f                               1/1     Running             0          8s    172.18.0.2   review-control-plane   <none>           <none>
+kube-system          kube-scheduler-review-control-plane            1/1     Running             0          21s   172.18.0.2   review-control-plane   <none>           <none>
+local-path-storage   local-path-provisioner-988d74bc-4xx48          0/1     ContainerCreating   0          8s    <none>       review-control-plane   <none>           <none>

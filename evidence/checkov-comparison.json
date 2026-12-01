@@ -1,0 +1,20 @@
+{
+  "before": {
+    "passed": 1,
+    "failed": 13,
+    "skipped": 0,
+    "parsing_errors": 0,
+    "resource_count": 8,
+    "checkov_version": "3.2.533"
+  },
+  "after": {
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0,
+    "parsing_errors": 0,
+    "resource_count": 8,
+    "checkov_version": "3.2.533"
+  },
+  "failed_checks_reduced": 13,
+  "failure_reduction_percent": 100.0
+}

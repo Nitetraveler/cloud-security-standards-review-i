@@ -1,0 +1,2 @@
+Register OK: 16 controls (Customer=14, Shared=1, Provider=1)
+Evidence check: 15/15 files present

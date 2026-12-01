@@ -1,0 +1,2 @@
+NAME           READY   STATUS    RESTARTS   AGE   IP           NODE                   NOMINATED NODE   READINESS GATES
+payments-api   1/1     Running   0          2s    10.244.0.5   review-control-plane   <none>           <none>

@@ -1,0 +1,15 @@
+{
+  "before": {
+    "total_pass": 60,
+    "total_fail": 11,
+    "total_warn": 59,
+    "total_info": 0
+  },
+  "after": {
+    "total_pass": 63,
+    "total_fail": 8,
+    "total_warn": 59,
+    "total_info": 0
+  },
+  "failures_reduced": 3
+}

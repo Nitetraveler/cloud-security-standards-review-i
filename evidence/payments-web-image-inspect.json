@@ -1,0 +1,71 @@
+[
+    {
+        "Id": "sha256:81d059298a86195956ef5bef1a6cd00ccc8f33b9d3336eef691fc7446ec23d72",
+        "RepoTags": [
+            "nimbus/payments-web:1.0"
+        ],
+        "RepoDigests": [
+            "nimbus/payments-web@sha256:81d059298a86195956ef5bef1a6cd00ccc8f33b9d3336eef691fc7446ec23d72"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-01T18:54:41.431910881Z",
+        "Config": {
+            "User": "10001",
+            "ExposedPorts": {
+                "8000/tcp": {}
+            },
+            "Env": [
+                "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+                "PYTHON_VERSION=3.12.16",
+                "PYTHON_SHA256=b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c"
+            ],
+            "Cmd": [
+                "python",
+                "server.py"
+            ],
+            "WorkingDir": "/app",
+            "ArgsEscaped": true,
+            "Healthcheck": {
+                "Test": [
+                    "CMD-SHELL",
+                    "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/', timeout=2)\" || exit 1"
+                ],
+                "Interval": 10000000000,
+                "Timeout": 3000000000
+            }
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 177348191,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698",
+                "sha256:dc8af65e94dc68431087c659ec8fe872bd0554ddbfd8c82fdab7ce035d778857",
+                "sha256:e1beed03d15a898c7106b87ab2c37ddd392bd1f69b08600b6c886b5b80bc1ae6",
+                "sha256:7283aa26293991a17d79b1cdb1da7786e3242b5caa67439cec6964ee545ff2b8",
+                "sha256:ddff48e9ca6cc19e4db0fb79db49a8af36b3b60c93c2ac810b915c7c71594684",
+                "sha256:736b68c14a94ccb0a052a96db048eed75a171c9ba8d8a8988f5cd305e1633827",
+                "sha256:0d131a07eccf4924f06d65db0bfef7466f1c017a90de207bf854402d9f01a713"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-01T18:54:41.830678416Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:81d059298a86195956ef5bef1a6cd00ccc8f33b9d3336eef691fc7446ec23d72",
+            "size": 856
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "v0nyjvr4c7rjvujmztz757syq",
+                    "CreatedAt": "2026-12-01T18:54:45.222128363Z"
+                }
+            ]
+        }
+    }
+]

@@ -1,0 +1,2 @@
+NAME       STATUS   AGE   LABELS
+payments   Active   1s    kubernetes.io/metadata.name=payments,pod-security.kubernetes.io/enforce-version=v1.30,pod-security.kubernetes.io/enforce=restricted,pod-security.kubernetes.io/warn-version=v1.30,pod-security.kubernetes.io/warn=restricted

@@ -1,0 +1,9 @@
+2026-12-01T18:59:52Z	INFO	Adding schema version to the DB repository for backward compatibility	repository="public.ecr.aws/aquasecurity/trivy-db:2"
+2026-12-01T18:59:52Z	INFO	[vulndb] Need to update DB
+2026-12-01T18:59:52Z	INFO	[vulndb] Downloading vulnerability DB...
+2026-12-01T18:59:52Z	INFO	[vulndb] Downloading artifact...	repo="public.ecr.aws/aquasecurity/trivy-db:2"
+2026-12-01T19:00:52Z	WARN	Provide a higher timeout value, see https://trivy.dev/docs/v0.69/guide/references/troubleshooting#timeout
+2026-12-01T19:00:52Z	FATAL	Fatal error	run error: init error: DB error: failed to download vulnerability DB: OCI artifact error: failed to download vulnerability DB: failed to download artifact from public.ecr.aws/aquasecurity/trivy-db:2: OCI repository error: 1 error occurred:
+	* Get "https://public.ecr.aws/v2/": context deadline exceeded
+
+

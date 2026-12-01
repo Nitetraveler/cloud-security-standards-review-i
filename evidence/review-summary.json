@@ -1,0 +1,72 @@
+{
+  "author": "Tariq Hussain",
+  "generated_utc": "2026-12-01T19:47:57.409888+00:00",
+  "metrics": [
+    {
+      "metric": "Host hardening index (Lynis)",
+      "before": 59,
+      "after": 65,
+      "verdict": "IMPROVED"
+    },
+    {
+      "metric": "Docker CIS benchmark score",
+      "before": 8,
+      "after": 29,
+      "verdict": "IMPROVED"
+    },
+    {
+      "metric": "Image CRITICAL vulnerabilities",
+      "before": 31,
+      "after": 0,
+      "verdict": "MEETS"
+    },
+    {
+      "metric": "IaC CIS AWS failed checks",
+      "before": 13,
+      "after": 0,
+      "verdict": "MEETS"
+    },
+    {
+      "metric": "Kubernetes CIS failed checks",
+      "before": 11,
+      "after": 8,
+      "verdict": "IMPROVED"
+    },
+    {
+      "metric": "Pod Security restricted enforced",
+      "before": "No",
+      "after": "Yes",
+      "verdict": "MEETS"
+    }
+  ],
+  "control_count": 16,
+  "responsibility": {
+    "Provider": 1,
+    "Customer": 14,
+    "Shared": 1
+  },
+  "missing_evidence": [],
+  "metric_gaps": [],
+  "accepted_exceptions": [
+    "Docker userland-proxy left enabled (CIS Docker s2): published ports on 127.0.0.1 depend on it; compensating control: ports bound to loopback only.",
+    "Daemon-wide no-new-privileges not set (CIS Docker s2): conflicts with privileged kind nodes; applied per container instead.",
+    "kind node containers run privileged (CIS Docker s5): lab-only Kubernetes; not permitted in production.",
+    "Remaining Lynis suggestions (e.g. SSH Port, MaxSessions) accepted for this environment; review in next cycle."
+  ],
+  "vulnerabilities": {
+    "legacy": {
+      "CRITICAL": 31,
+      "HIGH": 312,
+      "MEDIUM": 444,
+      "LOW": 326,
+      "UNKNOWN": 37
+    },
+    "hardened": {
+      "CRITICAL": 0,
+      "HIGH": 54,
+      "MEDIUM": 85,
+      "LOW": 85,
+      "UNKNOWN": 11
+    }
+  }
+}

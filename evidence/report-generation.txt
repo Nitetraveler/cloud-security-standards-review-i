@@ -1,0 +1,15 @@
+SECURITY IMPROVEMENT METRICS
+------------------------------------------------------------------------------------------
+Host hardening index (Lynis)                      59       65     IMPROVED
+Docker CIS benchmark score                         8       29     IMPROVED
+Image CRITICAL vulnerabilities                    31        0        MEETS
+IaC CIS AWS failed checks                         13        0        MEETS
+Kubernetes CIS failed checks                      11        8     IMPROVED
+Pod Security restricted enforced                  No      Yes        MEETS
+------------------------------------------------------------------------------------------
+Controls: 15
+Responsibilities: {'Provider': 1, 'Customer': 13, 'Shared': 1}
+Missing evidence: 0
+Metric gaps: 0
+Accepted exceptions: 4
+Report: /home/ubuntu/cssr/evidence/review-report.md

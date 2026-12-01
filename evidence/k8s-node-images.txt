@@ -1,0 +1,16 @@
+IMAGE                                           TAG                  IMAGE ID            SIZE
+docker.io/kindest/kindnetd                      v20240202-8f1494ea   4950bb10b3f87       27.8MB
+docker.io/kindest/local-path-helper             v20230510-486859a6   be300acfc8622       3.05MB
+docker.io/kindest/local-path-provisioner        v20240202-8f1494ea   0500518ebaa68       19.4MB
+docker.io/nginxinc/nginx-unprivileged           1.27-alpine          47ce8258a10e2       21MB
+registry.k8s.io/coredns/coredns                 v1.11.1              cbb01a7bd410d       18.2MB
+registry.k8s.io/etcd                            3.5.12-0             3861cfcd7c04c       57.2MB
+registry.k8s.io/kube-apiserver-amd64            v1.30.0              7f6c51674d5ef       89.4MB
+registry.k8s.io/kube-apiserver                  v1.30.0              7f6c51674d5ef       89.4MB
+registry.k8s.io/kube-controller-manager-amd64   v1.30.0              6abc94235f022       83.5MB
+registry.k8s.io/kube-controller-manager         v1.30.0              6abc94235f022       83.5MB
+registry.k8s.io/kube-proxy-amd64                v1.30.0              c4e12eee82f28       85.9MB
+registry.k8s.io/kube-proxy                      v1.30.0              c4e12eee82f28       85.9MB
+registry.k8s.io/kube-scheduler-amd64            v1.30.0              6c97f001b028e       63MB
+registry.k8s.io/kube-scheduler                  v1.30.0              6c97f001b028e       63MB
+registry.k8s.io/pause                           3.7                  221177c6082a8       311kB

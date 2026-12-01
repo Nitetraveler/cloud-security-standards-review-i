@@ -1,0 +1,5 @@
+2026-12-01T18:45:35Z	INFO	[vulndb] Need to update DB
+2026-12-01T18:45:35Z	INFO	[vulndb] Downloading vulnerability DB...
+2026-12-01T18:45:35Z	INFO	[vulndb] Downloading artifact...	repo="mirror.gcr.io/aquasec/trivy-db:2"
+0 B / 140.17 MiB [______________________________________________________] 0.00% ? p/s 0s2026-12-01T18:59:52Z	WARN	Provide a higher timeout value, see https://trivy.dev/docs/v0.69/guide/references/troubleshooting#timeout
+2026-12-01T18:59:52Z	FATAL	Fatal error	run error: init error: DB error: failed to download vulnerability DB: OCI artifact error: failed to download vulnerability DB: failed to download artifact from mirror.gcr.io/aquasec/trivy-db:2: oci download error: copy error: context deadline exceeded
